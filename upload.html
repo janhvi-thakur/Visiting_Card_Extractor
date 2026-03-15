@@ -1,0 +1,23 @@
+{% extends "cards/base.html" %}
+{% block title %}Upload Card{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card card-shadow p-4">
+      <h3 class="mb-1">Upload Visiting Card</h3>
+      <p class="text-muted mb-4">Upload an image and we’ll extract name, phone, email, website, designation and address.</p>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Card Image</label>
+          {{ form.uploaded_image }}
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100">Extract & Save</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

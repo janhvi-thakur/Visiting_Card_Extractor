@@ -1,0 +1,56 @@
+{% extends "cards/base.html" %}
+{% block title %}Saved Cards{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-end justify-content-between mb-3">
+  <div>
+    <h3 class="mb-0">Saved Cards</h3>
+    <p class="text-muted mb-0">All extracted cards stored in MySQL (your device).</p>
+  </div>
+</div>
+
+<div class="card card-shadow p-3">
+  <div class="table-responsive">
+    <table class="table align-middle table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Card</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Website</th>
+          <th>Address</th>
+          <th>Summary</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in cards %}
+        <tr>
+          <td style="width:110px">
+            {% if c.uploaded_image %}
+              <img src="{{ c.uploaded_image.url }}" class="rounded" style="width:90px;height:55px;object-fit:cover;">
+            {% endif %}
+          </td>
+          <td class="fw-semibold">{{ c.name }}</td>
+          <td>{{ c.designation }}</td>
+          <td>{{ c.phone_numbers }}</td>
+          <td>{{ c.emails }}</td>
+          <td>{{ c.website }}</td>
+          <td style="min-width:220px">{{ c.address }}</td>
+          <td style="min-width:260px">{{ c.summary }}</td>
+          <td>{{ c.created_at|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="9" class="text-center text-muted py-5">
+            No cards saved yet. <a href="/">Upload one</a>.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
